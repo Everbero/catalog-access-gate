@@ -1,0 +1,44 @@
+.cag-catalog-card {
+	max-width: 220px;
+}
+
+.cag-catalog-card__thumb-wrap {
+	margin-bottom: 12px;
+}
+
+.cag-catalog-card__thumb {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cag-catalog-card__title {
+	font-size: 16px;
+	font-weight: 500;
+	color: #222;
+	margin-bottom: 12px;
+	line-height: 1.4;
+}
+
+.cag-download-button {
+	display: inline-block;
+	background: #3b3f86;
+	color: #fff !important;
+	padding: 12px 22px;
+	border-radius: 6px;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 14px;
+	transition: background 0.2s ease;
+}
+
+.cag-download-button:hover {
+	background: #2f3372;
+	color: #fff !important;
+}
+
+.cag-download-button:active {
+	transform: translateY(1px);
+}
