@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Catálogo Access Gate
  * Description: Controla o acesso a catálogos protegidos após envio de formulário do Elementor Pro.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: 3X Web
  * License: GPL2+
  */

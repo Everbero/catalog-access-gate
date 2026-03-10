@@ -14,6 +14,7 @@ class CAG_Helpers {
 			'form_name'           => '',
 			'download_page_id'    => 0,
 			'blocked_redirect_id' => 0,
+			'form_page_id'        => 0,
 			'cookie_days'         => 30,
 		];
 

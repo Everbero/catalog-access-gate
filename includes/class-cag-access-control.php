@@ -19,6 +19,7 @@ class CAG_Access_Control {
 		$settings = CAG_Helpers::get_settings();
 		$download_page_id = absint($settings['download_page_id']);
 		$blocked_redirect_id = absint($settings['blocked_redirect_id']);
+		$form_page_id = absint($settings['form_page_id']);
 
 		if (!$download_page_id || !is_page($download_page_id)) {
 			return;
@@ -28,13 +29,25 @@ class CAG_Access_Control {
 			return;
 		}
 
-		if ($blocked_redirect_id) {
-			$redirect_url = get_permalink($blocked_redirect_id);
+		$form_url = '';
 
-			if ($redirect_url) {
-				wp_safe_redirect($redirect_url);
-				exit;
-			}
+		if ($form_page_id) {
+			$form_url = get_permalink($form_page_id);
+		} elseif ($blocked_redirect_id) {
+			$form_url = get_permalink($blocked_redirect_id);
+		}
+
+		if ($form_url) {
+			wp_die(
+				sprintf(
+					'<h1>Acesso restrito</h1>
+				<p>Para acessar os catálogos, é necessário preencher o formulário de solicitação.</p>
+				<p><a href="%s" style="display:inline-block;padding:10px 18px;background:#3b3f86;color:#fff;text-decoration:none;border-radius:6px;font-weight:600;">Ir para o formulário</a></p>',
+					esc_url($form_url)
+				),
+				'Acesso restrito',
+				['response' => 403]
+			);
 		}
 
 		wp_die(

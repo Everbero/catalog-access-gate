@@ -61,6 +61,14 @@ class CAG_Admin {
 		);
 
 		add_settings_field(
+			'form_page_id',
+			'Página do formulário',
+			[$this, 'render_form_page_field'],
+			'catalog-access-gate',
+			'cag_main_section'
+		);
+
+		add_settings_field(
 			'cookie_days',
 			'Validade do cookie (dias)',
 			[$this, 'render_cookie_days_field'],
@@ -74,6 +82,7 @@ class CAG_Admin {
 			'form_name'           => isset($input['form_name']) ? sanitize_text_field($input['form_name']) : '',
 			'download_page_id'    => isset($input['download_page_id']) ? absint($input['download_page_id']) : 0,
 			'blocked_redirect_id' => isset($input['blocked_redirect_id']) ? absint($input['blocked_redirect_id']) : 0,
+			'form_page_id'        => isset($input['form_page_id']) ? absint($input['form_page_id']) : 0,
 			'cookie_days'         => isset($input['cookie_days']) ? max(1, absint($input['cookie_days'])) : 30,
 		];
 	}
@@ -114,6 +123,20 @@ class CAG_Admin {
 		]);
 	?>
 		<p class="description">Ex.: a própria página do formulário, landing page ou página de aviso.</p>
+	<?php
+	}
+
+	public function render_form_page_field() {
+		$settings = CAG_Helpers::get_settings();
+
+		wp_dropdown_pages([
+			'name'              => CAG_Helpers::get_option_key() . '[form_page_id]',
+			'selected'          => isset($settings['form_page_id']) ? $settings['form_page_id'] : 0,
+			'show_option_none'  => 'Selecione uma página',
+			'option_none_value' => 0,
+		]);
+	?>
+		<p class="description">Página onde está o formulário que libera o acesso aos catálogos.</p>
 	<?php
 	}
 
